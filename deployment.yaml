@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lb-demo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: lb-demo
+  template:
+    metadata:
+      labels:
+        app: lb-demo
+    spec:
+      containers:
+      - name: web
+        image: traefik/whoami
+        ports:
+        - containerPort: 80

@@ -11,7 +11,7 @@
 
 This project demonstrates load balancing using Kubernetes Deployments and Services. A containerized web application is deployed with multiple replicas, and incoming HTTP requests are distributed across available Pods through a Kubernetes Service.
 
-The experiment also demonstrates:
+The experiment demonstrates:
 
 - Deployment of multiple application replicas.
 - Load balancing using a NodePort Service.
@@ -252,11 +252,9 @@ kubectl get pods -o wide
 
 The Deployment successfully scaled to five running Pods.
 
-**Execution Screenshots:**
+**Execution Screenshot:**
 
-![Scaling deployment to five replicas](screenshots/05-scaling-to-five.png)
-
-![Five running replicas](screenshots/06-five-replicas.png)
+![Scaling deployment to five replicas](screenshots/05-scaling-to-five-replicas.png)
 
 ### Step 8: Load Balancing Test with 5 Replicas
 
@@ -285,7 +283,7 @@ Repeat the 100-request test.
 
 **Execution Screenshot:**
 
-![Load balancing with five replicas](screenshots/07-load-balancing-5-replicas.png)
+![Load balancing with five replicas](screenshots/06-load-balancing-5-replicas.png)
 
 ### Step 9: Kubernetes Self-Healing
 
@@ -311,7 +309,7 @@ Kubernetes automatically created a replacement Pod to maintain the desired repli
 
 **Execution Screenshot:**
 
-![Kubernetes self-healing demonstration](screenshots/08-self-healing.png)
+![Kubernetes self-healing demonstration](screenshots/07-self-healing.png)
 
 ## 6. Final Verification
 
@@ -338,7 +336,7 @@ kubectl get svc
 
 **Execution Screenshot:**
 
-![Final Kubernetes verification](screenshots/09-final-verification.png)
+![Final Kubernetes verification](screenshots/08-final-verification.png)
 
 ## 7. Results and Analysis
 
@@ -377,11 +375,10 @@ Load-Balancing-Using-Kubernetes-Services/
     ├── 02-deployment-service-created.png
     ├── 03-three-replicas.png
     ├── 04-load-balancing-3-replicas.png
-    ├── 05-scaling-to-five.png
-    ├── 06-five-replicas.png
-    ├── 07-load-balancing-5-replicas.png
-    ├── 08-self-healing.png
-    └── 09-final-verification.png
+    ├── 05-scaling-to-five-replicas.png
+    ├── 06-load-balancing-5-replicas.png
+    ├── 07-self-healing.png
+    └── 08-final-verification.png
 ```
 
 ---

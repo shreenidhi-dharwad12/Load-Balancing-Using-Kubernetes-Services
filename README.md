@@ -9,7 +9,7 @@
 
 ## 1. Project Overview
 
-This project demonstrates **load balancing using Kubernetes Deployments and Services**. A containerized web application is deployed with multiple replicas, and incoming HTTP requests are distributed across available Pods through a Kubernetes Service.
+This project demonstrates load balancing using Kubernetes Deployments and Services. A containerized web application is deployed with multiple replicas, and incoming HTTP requests are distributed across available Pods through a Kubernetes Service.
 
 The experiment also demonstrates:
 
@@ -48,30 +48,30 @@ The application is deployed as a Kubernetes Deployment with multiple Pod replica
 
 The NodePort Service exposes the application and forwards incoming requests to available Pods using the label selector `app: lb-demo`.
 
-**Architecture flow:**
+### Architecture Flow
 
 ```text
-              Client
-                 |
-                 v
-        NodePort Service
-          (Port 30080)
-                 |
-                 v
-       Kubernetes Service
-                 |
-       ---------------------
-       |        |          |
-       v        v          v
-     Pod 1    Pod 2      Pod 3
-       |        |          |
-       ---------------------
-                 |
-          Application
-          Responses
+                 Client
+                    |
+                    v
+            NodePort Service
+               (Port 30080)
+                    |
+                    v
+           Kubernetes Service
+                    |
+          ---------------------
+          |         |         |
+          v         v         v
+        Pod 1     Pod 2     Pod 3
+          |         |         |
+          ---------------------
+                    |
+             Application
+              Responses
 ```
 
-**Configuration:**
+### Configuration
 
 | Component | Configuration |
 |---|---|
@@ -103,7 +103,7 @@ kubectl get nodes
 
 The Minikube node successfully reached the `Ready` state.
 
-**Execution screenshot:**
+**Execution Screenshot:**
 
 ![Minikube cluster ready](screenshots/01-cluster-ready.png)
 
@@ -165,7 +165,7 @@ kubectl get pods -o wide
 kubectl get svc
 ```
 
-**Execution screenshot:**
+**Execution Screenshot:**
 
 ![Deployment and Service creation](screenshots/02-deployment-service-created.png)
 
@@ -179,6 +179,8 @@ kubectl get svc
 ```
 
 All three application Pods successfully reached the `Running` state.
+
+**Execution Screenshot:**
 
 ![Three running replicas](screenshots/03-three-replicas.png)
 
@@ -195,6 +197,8 @@ The returned local URL was:
 ```text
 http://127.0.0.1:56997
 ```
+
+This was the temporary local tunnel URL provided by Minikube. The Kubernetes Service itself was configured with NodePort `30080`.
 
 Access the application:
 
@@ -216,7 +220,7 @@ Send 100 HTTP requests and group the responses by Pod hostname.
 } | Group-Object | Format-Table Count, Name
 ```
 
-**Observed results:**
+### Observed Results
 
 | Pod | Requests | Distribution |
 |---|---:|---:|
@@ -226,6 +230,8 @@ Send 100 HTTP requests and group the responses by Pod hostname.
 | **Total** | **100** | **100%** |
 
 **Observation:** All three Pods received HTTP requests, demonstrating successful load distribution through the Kubernetes Service.
+
+**Execution Screenshot:**
 
 ![Load balancing with three replicas](screenshots/04-load-balancing-3-replicas.png)
 
@@ -246,7 +252,11 @@ kubectl get pods -o wide
 
 The Deployment successfully scaled to five running Pods.
 
+**Execution Screenshots:**
+
 ![Scaling deployment to five replicas](screenshots/05-scaling-to-five.png)
+
+![Five running replicas](screenshots/06-five-replicas.png)
 
 ### Step 8: Load Balancing Test with 5 Replicas
 
@@ -260,7 +270,7 @@ Repeat the 100-request test.
 } | Group-Object | Format-Table Count, Name
 ```
 
-**Observed results:**
+### Observed Results
 
 | Pod | Requests | Distribution |
 |---|---:|---:|
@@ -273,7 +283,7 @@ Repeat the 100-request test.
 
 **Observation:** All five Pods received requests after scaling the Deployment.
 
-![Five running replicas](screenshots/06-five-replicas.png)
+**Execution Screenshot:**
 
 ![Load balancing with five replicas](screenshots/07-load-balancing-5-replicas.png)
 
@@ -291,13 +301,15 @@ Monitor the Pods:
 kubectl get pods -w
 ```
 
-**Observed result:**
+### Observed Result
 
 - Deleted Pod: `lb-demo-947746f7f-5f5ll`
 - Automatically created replacement: `lb-demo-947746f7f-lvwwg`
 - Final running Pods: 5
 
 Kubernetes automatically created a replacement Pod to maintain the desired replica count specified in the Deployment.
+
+**Execution Screenshot:**
 
 ![Kubernetes self-healing demonstration](screenshots/08-self-healing.png)
 
@@ -311,7 +323,7 @@ kubectl get pods
 kubectl get svc
 ```
 
-**Final observed results:**
+### Final Observed Results
 
 | Parameter | Result |
 |---|---|
@@ -323,6 +335,8 @@ kubectl get svc
 | Service type | NodePort |
 | NodePort | 30080 |
 | Self-healing | Successful |
+
+**Execution Screenshot:**
 
 ![Final Kubernetes verification](screenshots/09-final-verification.png)
 
@@ -337,7 +351,7 @@ kubectl get svc
 | Self-healing | 1 Pod deleted | Replacement Pod created |
 | Final verification | 5 replicas | 5/5 available |
 
-**Important observation:** Kubernetes Service routing does not guarantee an exactly equal number of requests per Pod. The observed distribution can vary depending on connection handling and routing behaviour.
+**Important Observation:** Kubernetes Service routing does not guarantee an exactly equal number of requests per Pod. The observed distribution can vary depending on connection handling and routing behaviour.
 
 ## 8. Conclusion
 
@@ -373,7 +387,9 @@ Load-Balancing-Using-Kubernetes-Services/
 ---
 
 <p align="center">
-  **Cloud Computing Lab Evaluation 2**
-  <br/>
-  **Problem Statement 03 – Load Balancing Using Kubernetes Services**
+
+**Cloud Computing Lab Evaluation 2**
+
+**Problem Statement 03 – Load Balancing Using Kubernetes Services**
+
 </p>
